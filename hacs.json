@@ -1,5 +1,5 @@
 {
-  "name": "Siemens PAC2200",
+  "name": "Siemens Sentron PAC2200",
   "content_in_root": false,
   "render_readme": true,
   "homeassistant": "2024.1.0"

@@ -1,0 +1,68 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Siemens SENTRON PAC2200 Installation",
+        "description": "Konfiguriere dein Siemens SENTRON PAC2200 Messgerät.",
+        "data": {
+          "host": "IP-Adresse",
+          "port": "Modbus-TCP-Port",
+          "slave": "Slave-ID",
+          "delay": "Verbindungsverzögerung (Sekunden)",
+          "scan_interval": "Scanintervall (Sekunden)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen. Überprüfe die IP-Adresse und den Port.",
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
+    },
+    "abort": {
+      "already_configured": "Dieses Gerät ist bereits konfiguriert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Siemens SENTRON PAC2200 Optionen",
+        "data": {
+          "delay": "Verbindungsverzögerung (Sekunden)",
+          "scan_interval": "Scanintervall (Sekunden)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "voltage_l1_n": { "name": "Spannung L1-N" },
+      "voltage_l2_n": { "name": "Spannung L2-N" },
+      "voltage_l3_n": { "name": "Spannung L3-N" },
+      "voltage_l1_l2": { "name": "Spannung L1-L2" },
+      "voltage_l2_l3": { "name": "Spannung L2-L3" },
+      "voltage_l3_l1": { "name": "Spannung L3-L1" },
+      "current_l1": { "name": "Strom L1" },
+      "current_l2": { "name": "Strom L2" },
+      "current_l3": { "name": "Strom L3" },
+      "apparent_power_l1": { "name": "Scheinleistung L1" },
+      "apparent_power_l2": { "name": "Scheinleistung L2" },
+      "apparent_power_l3": { "name": "Scheinleistung L3" },
+      "active_power_l1": { "name": "Wirkleistung L1" },
+      "active_power_l2": { "name": "Wirkleistung L2" },
+      "active_power_l3": { "name": "Wirkleistung L3" },
+      "reactive_power_l1": { "name": "Blindleistung L1" },
+      "reactive_power_l2": { "name": "Blindleistung L2" },
+      "reactive_power_l3": { "name": "Blindleistung L3" },
+      "power_factor_l1": { "name": "Leistungsfaktor L1" },
+      "power_factor_l2": { "name": "Leistungsfaktor L2" },
+      "power_factor_l3": { "name": "Leistungsfaktor L3" },
+      "frequency": { "name": "Frequenz" },
+      "average_voltage_l_n": { "name": "Mittlere Spannung L-N" },
+      "average_voltage_l_l": { "name": "Mittlere Spannung L-L" },
+      "average_current": { "name": "Durchschnittsstrom" },
+      "total_apparent_power": { "name": "Gesamtscheinleistung" },
+      "total_active_power": { "name": "Gesamtwirkleistung" },
+      "total_reactive_power": { "name": "Gesamtblindleistung" },
+      "total_power_factor": { "name": "Gesamtleistungsfaktor" }
+    }
+  }
+}

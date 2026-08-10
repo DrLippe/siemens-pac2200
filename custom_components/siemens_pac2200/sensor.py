@@ -45,7 +45,7 @@ async def async_setup_entry(
 
     device_info = DeviceInfo(
         identifiers={(DOMAIN, f"{entry.data[CONF_HOST]}:{entry.data[CONF_PORT]}")},
-        name=f"Siemens PAC2200 ({entry.data[CONF_HOST]})",
+        name=f"Siemens Sentron PAC2200 ({entry.data[CONF_HOST]})",
         manufacturer="Siemens",
         model="SENTRON PAC2200",
         configuration_url=f"http://{entry.data[CONF_HOST]}",
@@ -56,13 +56,20 @@ async def async_setup_entry(
             coordinator=coordinator,
             entry=entry,
             device_info=device_info,
-            name=name,
+            translation_key=translation_key,
             uid_suffix=uid_suffix,
             unit=unit,
             device_class=device_class,
             state_class=state_class,
         )
-        for name, uid_suffix, _address, unit, device_class, state_class in SENSOR_DEFINITIONS
+        for (
+            translation_key,
+            uid_suffix,
+            _address,
+            unit,
+            device_class,
+            state_class,
+        ) in SENSOR_DEFINITIONS
     ]
 
     async_add_entities(entities)
@@ -78,15 +85,16 @@ class PAC2200Sensor(CoordinatorEntity, SensorEntity):
         coordinator: PAC2200Coordinator,
         entry: ConfigEntry,
         device_info: DeviceInfo,
-        name: str,
+        translation_key: str,
         uid_suffix: str,
         unit: str | None,
         device_class: str,
         state_class: str,
     ) -> None:
         super().__init__(coordinator)
+
         self._uid_suffix = uid_suffix
-        self._attr_name = name
+        self._attr_translation_key = translation_key
         self._attr_unique_id = f"{entry.entry_id}_{uid_suffix}"
         self._attr_native_unit_of_measurement = unit
         self._attr_device_class = _DEVICE_CLASS_MAP.get(device_class)

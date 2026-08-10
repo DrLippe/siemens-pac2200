@@ -34,7 +34,7 @@ A HACS custom integration for the **Siemens SENTRON PAC2200** power meter using 
 ## Installation via HACS
 
 1. Open HACS → **Integrations** → ⋮ menu → *Custom repositories*
-2. Add `https://github.com/AndriesMuylaert/siemens-pac2200` as **Integration**
+2. Add `https://github.com/DrLippe/siemens-pac2200` as **Integration**
 3. Search for *Siemens PAC2200* and install
 4. Restart Home Assistant
 
@@ -101,6 +101,7 @@ The icon displayed in HACS is fetched directly from GitHub. It will appear once 
 ## Credits
 
 **Author:** [Andries Muylaert](https://github.com/AndriesMuylaert)
+**Modified by:** [DrLippe](https://github.com/DrLippe)
 
 **Generated with:** [Claude](https://claude.ai) by [Anthropic](https://www.anthropic.com)
 
