@@ -62,7 +62,13 @@
       "total_apparent_power": { "name": "Gesamtscheinleistung" },
       "total_active_power": { "name": "Gesamtwirkleistung" },
       "total_reactive_power": { "name": "Gesamtblindleistung" },
-      "total_power_factor": { "name": "Gesamtleistungsfaktor" }
+      "total_power_factor": { "name": "Gesamtleistungsfaktor" },
+      "active_energy_import_tariff_1": { "name": "Wirkenergie Bezug Tarif 1" },
+      "active_energy_import_tariff_2": { "name": "Wirkenergie Bezug Tarif 2" },
+      "active_energy_export_tariff_1": { "name": "Wirkenergie Abgabe Tarif 1" },
+      "active_energy_export_tariff_2": { "name": "Wirkenergie Abgabe Tarif 2" },
+      "total_active_energy_import": { "name": "Wirkenergie Bezug gesamt" },
+      "total_active_energy_export": { "name": "Wirkenergie Abgabe gesamt" }
     }
   }
 }

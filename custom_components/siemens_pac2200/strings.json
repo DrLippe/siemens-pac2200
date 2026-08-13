@@ -62,7 +62,13 @@
       "total_apparent_power": { "name": "Total apparent power" },
       "total_active_power": { "name": "Total active power" },
       "total_reactive_power": { "name": "Total reactive power" },
-      "total_power_factor": { "name": "Total power factor" }
+      "total_power_factor": { "name": "Total power factor" },
+      "active_energy_import_tariff_1": { "name": "Active energy import tariff 1" },
+      "active_energy_import_tariff_2": { "name": "Active energy import tariff 2" },
+      "active_energy_export_tariff_1": { "name": "Active energy export tariff 1" },
+      "active_energy_export_tariff_2": { "name": "Active energy export tariff 2" },
+      "total_active_energy_import": { "name": "Total active energy import" },
+      "total_active_energy_export": { "name": "Total active energy export" }
     }
   }
 }

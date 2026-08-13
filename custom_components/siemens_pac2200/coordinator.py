@@ -11,7 +11,7 @@ from typing import Any
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .const import DOMAIN, SENSOR_DEFINITIONS
+from .const import DOMAIN, ENERGY_SENSOR_DEFINITIONS, SENSOR_DEFINITIONS
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -22,6 +22,14 @@ def _decode_float32(registers: list[int]) -> float:
         raise ValueError("Expected two Modbus registers for float32 value")
     raw = struct.pack(">HH", registers[0], registers[1])
     return struct.unpack(">f", raw)[0]
+
+
+def _decode_float64(registers: list[int]) -> float:
+    """Convert four 16-bit Modbus registers to an IEEE-754 double value."""
+    if len(registers) < 4:
+        raise ValueError("Expected four Modbus registers for float64 value")
+    raw = struct.pack(">HHHH", registers[0], registers[1], registers[2], registers[3])
+    return struct.unpack(">d", raw)[0]
 
 
 def _device_kwarg(read_method: Any, slave: int) -> dict[str, int]:
@@ -113,6 +121,21 @@ class PAC2200Coordinator(DataUpdateCoordinator):
         """Close the Modbus connection when the integration is unloaded."""
         self._reset_client()
 
+    async def _read_registers(self, client, address: int, count: int):
+        """Read a register block and validate the Modbus response."""
+        result = await client.read_holding_registers(
+            address=address,
+            count=count,
+            **(self._device_kwargs or {}),
+        )
+        if result.isError():
+            raise RuntimeError(f"Modbus error: {result}")
+        if len(result.registers) < count:
+            raise ValueError(
+                f"Expected {count} registers at {address}, got {len(result.registers)}"
+            )
+        return result.registers
+
     async def _async_update_data(self) -> dict[str, float | None]:
         """Read all sensor registers."""
         try:
@@ -126,17 +149,8 @@ class PAC2200Coordinator(DataUpdateCoordinator):
 
         for _name, uid, address, *_ in SENSOR_DEFINITIONS:
             try:
-                result = await client.read_holding_registers(
-                    address=address,
-                    count=2,
-                    **(self._device_kwargs or {}),
-                )
-                if result.isError():
-                    _LOGGER.warning("Error reading register %s: %s", address, result)
-                    data[uid] = None
-                    continue
-
-                data[uid] = _decode_float32(result.registers)
+                registers = await self._read_registers(client, address, 2)
+                data[uid] = _decode_float32(registers)
                 successful_reads += 1
             except Exception as exc:
                 _LOGGER.warning("Exception reading register %s: %s", address, exc)
@@ -144,6 +158,35 @@ class PAC2200Coordinator(DataUpdateCoordinator):
                 if not client.connected:
                     self._reset_client()
                     break
+
+        if client.connected:
+            for _name, uid, address, *_ in ENERGY_SENSOR_DEFINITIONS:
+                try:
+                    registers = await self._read_registers(client, address, 4)
+                    data[uid] = _decode_float64(registers) / 1000.0
+                    successful_reads += 1
+                except Exception as exc:
+                    _LOGGER.warning("Exception reading energy register %s: %s", address, exc)
+                    data[uid] = None
+                    if not client.connected:
+                        self._reset_client()
+                        break
+
+        import_t1 = data.get("AE_IMPORT_T1")
+        import_t2 = data.get("AE_IMPORT_T2")
+        export_t1 = data.get("AE_EXPORT_T1")
+        export_t2 = data.get("AE_EXPORT_T2")
+
+        data["AE_IMPORT_TOTAL"] = (
+            import_t1 + import_t2
+            if import_t1 is not None and import_t2 is not None
+            else None
+        )
+        data["AE_EXPORT_TOTAL"] = (
+            export_t1 + export_t2
+            if export_t1 is not None and export_t2 is not None
+            else None
+        )
 
         if successful_reads == 0:
             self._reset_client()
